@@ -335,6 +335,10 @@ tr:hover td{background:#f7faf9}
 .modal .ic-grande{font-size:2.6rem;line-height:1;margin-bottom:8px}
 @keyframes aparece{from{opacity:0}}
 @keyframes sube{from{transform:translateY(16px);opacity:0}}
+.progreso{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:80;width:min(92vw,420px);background:#fff;color:var(--tinta);border-radius:16px;padding:20px 22px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.progreso .pg-t{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}.progreso .pg-n{font-size:.9rem;color:var(--gris)}
+.progreso .pg-barra{height:10px;border-radius:6px;background:#e4ebe8;overflow:hidden}.progreso .pg-barra i{display:block;height:100%;width:0;background:var(--verde);transition:width .25s}
+.progreso p{margin:10px 0 0;font-size:.92rem}.progreso .pg-e{color:var(--rojo);font-weight:700}.progreso .pg-a{color:var(--gris);font-size:.85rem}
 .tostadas{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,460px);pointer-events:none}
 .tostada{background:var(--tinta);color:#fff;border-radius:12px;padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:sube .2s ease-out;font-size:.95rem;pointer-events:auto}
 .tostada.ok{background:var(--verde)}
@@ -377,6 +381,26 @@ tr:hover td{background:#f7faf9}
 
 .o-sep{display:flex;align-items:center;gap:10px;margin:18px 0 14px;color:var(--gris);font-size:.9rem}.o-sep:before,.o-sep:after{content:'';flex:1;height:1px;background:var(--linea)}
 .tarjetas{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+/* Tarjetas de claves: 27 por hoja A4 (3 x 9), poca tinta */
+@media print{
+  @page claves{size:A4;margin:8mm}
+  #imprimir .claves-pag{page:claves;break-after:page;page-break-after:always;font-family:var(--ui);line-height:1.2;font-size:9pt}
+  #imprimir .claves-pag:last-child{break-after:auto;page-break-after:auto}
+  .claves-t{font-size:7.5pt;color:#555;height:6mm;line-height:6mm;text-align:center;letter-spacing:.04em}
+  .claves-rej{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:30mm}
+  .ct{border:.3mm dashed #999;padding:1.2mm;break-inside:avoid}
+  .ct-in{height:100%;border:.35mm solid #1f4e4a;border-radius:2.2mm;padding:1.6mm 2.4mm;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-sizing:border-box}
+  .ct-cab{display:flex;align-items:center;gap:1.6mm;border-bottom:.3mm dotted #1f4e4a;padding-bottom:.8mm}
+  .ct-marca{font-family:var(--titulos);font-size:10pt;color:#1f4e4a;flex:1;white-space:nowrap}
+  .ct-gr{font-size:7.5pt;font-weight:700;border:.3mm solid #1f4e4a;border-radius:1.2mm;padding:0 1.4mm;line-height:3.6mm}
+  .ct-nom{font-size:9pt;font-weight:700;line-height:1.15;max-height:2.35em;overflow:hidden}
+  .ct-fila{display:flex;align-items:baseline;gap:1.6mm}
+  .ct-fila i{font-style:normal;font-size:6.5pt;color:#555;width:11mm;text-transform:uppercase;letter-spacing:.05em}
+  .ct-fila code{background:none;padding:0;font-family:"Courier New","Cousine","DejaVu Sans Mono",Consolas,monospace;font-size:11.5pt;font-weight:700;letter-spacing:.06em}
+  .ct-fila code .cf{font-weight:900}
+  .ct svg{flex:none}
+}
+
 .tarj{border:1.5px dashed #888;border-radius:8px;padding:10px 12px;break-inside:avoid;font-size:12pt}
 .tarj b{display:block;font-size:13pt}.tarj span{color:#555;font-size:10pt}.tarj p{margin:4px 0 0}.tarj code{font-size:13pt;font-weight:700}
 code{background:rgba(31,78,74,.08);padding:1px 6px;border-radius:6px}
@@ -1248,8 +1272,12 @@ async function altaAlumno({ nombre, grupo, alias, clave }) {
 }
 /* Clave en tipografía de máquina de escribir; cifras en negrita y separadas de las letras para no confundir l con 1 */
 const claveVisible = c => { const m = /^(\d+)([a-z]+)$/i.exec(c || ''); return m ? `<b class="cf">${esc(m[1])}</b><span class="cg"></span><span class="cl-l">${esc(m[2])}</span>` : esc(c); };
+const LIBRO_SVG = '<svg viewBox="0 0 32 24" width="22" height="17" aria-hidden="true"><path d="M16 5C12 2.5 7 2 2 3v17c5-1 10-.5 14 2 4-2.5 9-3 14-2V3c-5-1-10-.5-14 2zM16 5v17" fill="none" stroke="#1f4e4a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M22.5 2.5v6l2-1.4 2 1.4v-6" fill="#e9b22d" stroke="#1f4e4a" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 function imprimirClaves(l, titulo) {
-  $('#imprimir').innerHTML = `<section class="pagina"><h2>${esc(titulo)}</h2><div class="tarjetas">${l.map(u => `<div class="tarj"><b>${esc(u.nombre)}</b><span>${esc(u.grupo)}</span><p>Usuario: <code>${esc(u.alias)}</code></p><p>Clave: <code class="cl">${claveVisible(u.clave)}</code></p></div>`).join('')}</div></section>`;
+  const grupos = []; l.forEach(u => { let g = grupos.find(x => x.g === u.grupo); if (!g) grupos.push(g = { g: u.grupo, l: [] }); g.l.push(u); });
+  const paginas = []; grupos.forEach(g => { for (let i = 0; i < g.l.length; i += 27) paginas.push({ g: g.g, l: g.l.slice(i, i + 27), de: g.l.length > 27 ? ' (' + (i / 27 + 1) + ')' : '' }); });
+  const tarj = u => `<div class="ct"><div class="ct-in"><div class="ct-cab">${LIBRO_SVG}<span class="ct-marca">Biblioteca Siurot</span><span class="ct-gr">${esc(u.grupo)}</span></div><div class="ct-nom">${esc(u.nombre)}</div><div class="ct-fila"><i>Usuario</i><code>${esc(u.alias)}</code></div><div class="ct-fila"><i>Clave</i><code class="cl">${claveVisible(u.clave)}</code></div></div></div>`;
+  $('#imprimir').innerHTML = paginas.map(p => `<section class="claves-pag"><div class="claves-t">CEIP Manuel Siurot · ${esc(titulo)}${p.g ? ' · ' + esc(p.g) : ''}${p.de}</div><div class="claves-rej">${p.l.map(tarj).join('')}</div></section>`).join('');
   document.body.classList.add('imprimiendo'); setTimeout(() => window.print(), 300);
 }
 async function darDeBaja(u, borrarObras) {
@@ -1265,25 +1293,40 @@ const tablaClaves = l => `<div class="tabla-wrap" style="max-height:40vh"><table
 async function crearAlumnado(items, tituloImpresion, { resumen = false, alTerminar = () => {} } = {}) {
   const ocup = new Set(E.usuarios.map(u => u.alias)), hechos = [], fallos = [];
   items.forEach(x => { if (x.alias) ocup.add(x.alias); });
-  const aviso = document.createElement('div'); aviso.className = 'tostada'; aviso.style.position = 'fixed'; document.body.appendChild(aviso);
+  const pausa = ms => new Promise(r => setTimeout(r, ms));
+  const panel = document.createElement('div'); panel.className = 'progreso';
+  panel.innerHTML = '<div class="pg-t"><b>Importando alumnado</b><span class="pg-n"></span></div><div class="pg-barra"><i></i></div><p class="pg-x"></p><p class="pg-e"></p><p class="pg-a">No cierres esta página.</p>';
+  document.body.appendChild(panel);
+  const pn = panel.querySelector('.pg-n'), pb = panel.querySelector('.pg-barra i'), px = panel.querySelector('.pg-x'), pe = panel.querySelector('.pg-e');
+  const pinta = (i, txt) => { pn.textContent = i + ' de ' + items.length + ' · creados ' + hechos.length + (fallos.length ? ' · con error ' + fallos.length : ''); pb.style.width = Math.round(i / items.length * 100) + '%'; px.textContent = txt || ''; };
+  let bloqueado = false, sinHacer = 0;
   for (let i = 0; i < items.length; i++) {
-    aviso.textContent = `Creando ${i + 1} de ${items.length}…`;
     const { nombre, clave, alias: aliasDado, grupo } = items[i];
+    pinta(i, 'Creando: ' + nombre + ' (' + grupo + ')');
     const ya = E.usuarios.find(u => normal(u.nombre) === normal(nombre) && u.grupo === grupo) || E.usuarios.find(u => aliasDado && u.alias === aliasDado);
     if (ya) { fallos.push(nombre + ': ya estaba dado de alta (' + ya.alias + ', ' + ya.grupo + ')'); continue; }
     if (clave && clave.length < 6) { fallos.push(nombre + ': la clave necesita al menos 6 caracteres'); continue; }
-    for (let intento = 0; intento < 4; intento++) {
-      try { hechos.push(await altaAlumno({ nombre, grupo, alias: aliasDado || aliasLibre(nombre, ocup), clave: clave || claveNueva() })); break; }
+    const esperas = [20, 45, 90, 150, 240]; let creado = false;
+    for (let intento = 0; intento <= esperas.length; intento++) {
+      try { hechos.push(await altaAlumno({ nombre, grupo, alias: aliasDado || aliasLibre(nombre, ocup), clave: clave || claveNueva() })); creado = true; break; }
       catch (e) {
-        if (/TOO_MANY|QUOTA/i.test(String(e.message) + String(e.cod)) && intento < 3) { aviso.textContent = 'Firebase pide esperar un momento…'; await new Promise(r => setTimeout(r, 6000)); continue; }
-        fallos.push(nombre + ': ' + mensajeError(e)); break;
+        const lim = /TOO_MANY|QUOTA/i.test(String(e.message) + String(e.cod));
+        if (lim && intento < esperas.length) {
+          for (let s = esperas[intento]; s > 0; s--) { pinta(i, 'Firebase pide esperar. Reintento en ' + s + ' s (intento ' + (intento + 2) + ' de ' + (esperas.length + 1) + ')'); await pausa(1000); }
+          continue;
+        }
+        if (lim) { bloqueado = true; pe.textContent = 'Firebase sigue bloqueando las altas.'; }
+        else fallos.push(nombre + ': ' + mensajeError(e));
+        break;
       }
     }
+    if (bloqueado) { sinHacer = items.length - i; break; }
+    if (creado) await pausa(600);
   }
-  aviso.remove(); alTerminar();
+  pinta(items.length, ''); panel.remove(); alTerminar();
   const porGrupo = {}; hechos.forEach(u => porGrupo[u.grupo] = (porGrupo[u.grupo] || 0) + 1);
   const cuerpo = resumen && hechos.length ? `<ul style="line-height:1.7;padding-left:20px">${Object.entries(porGrupo).sort().map(([g, n]) => `<li><b>${esc(g)}</b>: ${n}</li>`).join('')}</ul>` : (hechos.length ? tablaClaves(hechos) : '');
-  const r = await modal({ titulo: hechos.length + (hechos.length === 1 ? ' alumno creado' : ' alumnos creados'), icono: '🔑', ancho: true, html: cuerpo + (fallos.length ? `<p class="err" style="margin-top:10px">${fallos.map(esc).join('<br>')}</p>` : ''), botones: [{ t: 'Cerrar', v: false, c: 'sec' }].concat(hechos.length ? [{ t: '🖨️ Imprimir claves', v: true }] : []) });
+  const r = await modal({ titulo: hechos.length + (hechos.length === 1 ? ' alumno creado' : ' alumnos creados') + (bloqueado ? ' · incompleto' : ''), icono: '🔑', ancho: true, html: (bloqueado ? `<p class="err" style="margin:0 0 10px"><b>Firebase ha bloqueado temporalmente las altas.</b> Faltan ${sinHacer} alumnos por crear. Espera entre 15 y 30 minutos y vuelve a subir el mismo archivo: se saltará a quien ya esté creado.</p>` : '') + cuerpo + (fallos.length ? `<p class="err" style="margin-top:10px">${fallos.map(esc).join('<br>')}</p>` : ''), botones: [{ t: 'Cerrar', v: false, c: 'sec' }].concat(hechos.length ? [{ t: '🖨️ Imprimir claves', v: true }] : []) });
   if (r) imprimirClaves(hechos, tituloImpresion);
   return hechos;
 }
