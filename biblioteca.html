@@ -131,12 +131,6 @@ textarea{resize:vertical;min-height:110px;line-height:1.5}
 .pie-cole .tira{display:flex;justify-content:center;gap:0;margin:14px auto 0;width:120px;height:4px;border-radius:2px;overflow:hidden}
 .pie-cole .tira i{flex:1}.pie-cole .tira i:nth-child(1){background:var(--sello-verde)}.pie-cole .tira i:nth-child(2){background:var(--sello-rojo)}
 @media print{.pie-cole{display:none}}
-.escudo{border-radius:22%!important}
-.marca .escudo{padding:4px!important;width:38px;height:auto;aspect-ratio:1}
-.saludo .sello .escudo{padding:15px!important;width:140px;height:auto;aspect-ratio:1}
-.login .logo .escudo{padding:12px!important;width:104px;height:auto;aspect-ratio:1}
-.pie-cole .escudo{padding:7px!important;width:62px;height:auto;aspect-ratio:1}
-@media(max-width:700px){.saludo .sello .escudo{width:100px;padding:11px!important}}
 
 .saludo::before{display:none!important}
 .seccion>h2::after{display:none!important}
@@ -144,11 +138,6 @@ textarea{resize:vertical;min-height:110px;line-height:1.5}
 .saludo .kicker::before{display:none}
 .pie-cole .tira{display:none}
 /* ---------- pulido visual 2 ---------- */
-.escudo{padding:7%;box-sizing:border-box;border-radius:24%;background:#fff}
-.marca .escudo{padding:3px;box-shadow:0 0 0 2px rgba(255,255,255,.28),0 2px 6px rgba(0,0,0,.3)}
-.saludo .sello .escudo{padding:12px;border-radius:28px;box-shadow:0 0 0 4px rgba(255,255,255,.35),0 16px 30px rgba(0,0,0,.35)}
-.login .logo .escudo{padding:8px}
-.pie-cole .escudo{padding:5px}
 body{background:radial-gradient(1200px 500px at 85% -10%,#dcebe5 0,transparent 60%),radial-gradient(900px 500px at -10% 30%,#f6ecd2 0,transparent 55%),var(--papel);background-attachment:fixed}
 .barra{background:linear-gradient(180deg,#245b56,#1b4743);backdrop-filter:saturate(1.3)}
 .marca span{font-size:1.18rem;text-shadow:0 1px 0 rgba(0,0,0,.25)}
@@ -184,7 +173,7 @@ body{background:radial-gradient(1200px 500px at 85% -10%,#dcebe5 0,transparent 6
 .seccion:nth-of-type(2){animation-delay:.08s}.seccion:nth-of-type(3){animation-delay:.16s}
 @media(prefers-reduced-motion:reduce){.saludo,.aviso,.seccion{animation:none}.libro:hover .tapa,.lp:hover .tapa{transform:none}}
 .pie-cole{background:linear-gradient(180deg,transparent,#fff 40%);margin-top:60px}
-@media(max-width:700px){.saludo::before{width:7px}.saludo .sello .escudo{padding:8px}.seccion>h2{font-size:1.4rem}}
+@media(max-width:700px){.saludo::before{width:7px}.seccion>h2{font-size:1.4rem}}
 
 
 /* ---------- login ---------- */
@@ -472,6 +461,13 @@ tr:hover td{background:#f7faf9}
 
 .o-sep{display:flex;align-items:center;gap:10px;margin:18px 0 14px;color:var(--gris);font-size:.9rem}.o-sep:before,.o-sep:after{content:'';flex:1;height:1px;background:var(--linea)}
 
+/* escudo: logo tal cual, con sus esquinas */
+.escudo{display:block;flex:none;height:auto;padding:0;border-radius:0;background:none;box-shadow:none;object-fit:contain}
+.marca .escudo{width:40px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
+.saludo .sello .escudo{width:150px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.4))}
+.login .logo .escudo{width:110px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+.pie-cole .escudo{width:64px;margin:0 auto 10px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.2))}
+@media(max-width:700px){.saludo .sello .escudo{width:108px;height:auto}}
 </style>
 </head>
 <body>
