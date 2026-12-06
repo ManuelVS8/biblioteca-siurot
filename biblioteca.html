@@ -131,6 +131,11 @@ textarea{resize:vertical;min-height:110px;line-height:1.5}
 .pie-cole .tira{display:flex;justify-content:center;gap:0;margin:14px auto 0;width:120px;height:4px;border-radius:2px;overflow:hidden}
 .pie-cole .tira i{flex:1}.pie-cole .tira i:nth-child(1){background:var(--sello-verde)}.pie-cole .tira i:nth-child(2){background:var(--sello-rojo)}
 @media print{.pie-cole{display:none}}
+.saludo::before{display:none!important}
+.seccion>h2::after{display:none!important}
+.barra{box-shadow:0 2px 0 var(--pizarra2)!important}
+.saludo .kicker::before{display:none}
+.pie-cole .tira{display:none}
 /* ---------- pulido visual 2 ---------- */
 .escudo{padding:7%;box-sizing:border-box;border-radius:24%;background:#fff}
 .marca .escudo{padding:3px;box-shadow:0 0 0 2px rgba(255,255,255,.28),0 2px 6px rgba(0,0,0,.3)}
@@ -1196,7 +1201,7 @@ VISTAS.inicio = async main => {
 
   main.innerHTML = `
     <section class="saludo">
-      <svg class="ondas" viewBox="0 0 620 220" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M-10 170C80 120 120 205 210 160s130-110 230-60 110 70 200 20" stroke="#2fae4f" stroke-opacity=".55" stroke-width="16"/><path d="M-10 120C90 70 130 160 220 112s120-100 215-48 125 62 205 12" stroke="#e23b2e" stroke-opacity=".7" stroke-width="9"/><path d="M-10 200C70 170 150 220 250 188s150-70 250-30 90 40 140 18" stroke="#f2b62c" stroke-opacity=".45" stroke-width="6"/></svg><div class="sello">${LOGO(150, 'Escudo del CEIP Manuel Siurot')}</div>
+      <svg class="ondas" viewBox="0 0 620 220" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M-10 170C80 120 120 205 210 160s130-110 230-60 110 70 200 20" stroke="#2fae4f" stroke-opacity=".55" stroke-width="16"/><path d="M-10 120C90 70 130 160 220 112s120-100 215-48 125 62 205 12" stroke="#8fd3b6" stroke-opacity=".45" stroke-width="9"/><path d="M-10 200C70 170 150 220 250 188s150-70 250-30 90 40 140 18" stroke="#f2b62c" stroke-opacity=".45" stroke-width="6"/></svg><div class="sello">${LOGO(150, 'Escudo del CEIP Manuel Siurot')}</div>
       <p class="kicker">CEIP Manuel Siurot · La Palma del Condado</p>
       <h1>${y.rol === 'anonimo' ? 'Biblioteca Siurot' : 'Hola, ' + esc(nombreCorto)}</h1>
       <p>${y.rol !== 'alumno' ? (todas.length ? `Hay ${todas.length} ${todas.length === 1 ? 'obra' : 'obras'} escritas por el alumnado este curso. Lee y comparte tu opinión.` : 'La biblioteca está esperando su primera historia.') : todas.length ? `Hay ${todas.length} ${todas.length === 1 ? 'obra' : 'obras'} en la biblioteca de tu ciclo este curso${porLeer ? ` y te ${porLeer === 1 ? 'queda 1' : 'quedan ' + porLeer} por leer` : ' y las has leído todas'}.` : 'La biblioteca está esperando su primera historia.'}</p>
